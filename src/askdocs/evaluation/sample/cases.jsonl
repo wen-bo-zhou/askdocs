@@ -1,0 +1,9 @@
+{"id": "reset-password", "question": "How do I reset my password?", "knowledge_base": "it-support", "answerable": true, "expected": [{"document": "it-faq.md", "chunk_contains": "reset your password"}]}
+{"id": "vpn-setup", "question": "How do I set up the VPN client?", "knowledge_base": "it-support", "answerable": true, "expected": [{"document": "it-faq.md", "chunk_contains": "VPN"}]}
+{"id": "password-rules", "question": "What are the password requirements?", "knowledge_base": "it-support", "answerable": true, "expected": [{"document": "security-policy.md", "chunk_contains": "14 characters"}]}
+{"id": "vacation-days", "question": "How many vacation days do employees receive?", "knowledge_base": "hr", "answerable": true, "expected": [{"document": "benefits.md", "chunk_contains": "25 vacation days"}]}
+{"id": "first-day", "question": "What should I bring on my first day?", "knowledge_base": "hr", "answerable": true, "expected": [{"document": "onboarding.md", "chunk_contains": "photo ID"}]}
+{"id": "report-security-incident", "question": "Where do I report a security problem?", "knowledge_base": "it-support", "answerable": true, "expected": [{"document": "security-policy.md", "chunk_contains": "reported to the security team"}]}
+{"id": "stock-ticker", "question": "company stock ticker symbol lookup", "knowledge_base": "it-support", "answerable": false}
+{"id": "travel-expenses", "question": "claim travel expenses reimbursement", "knowledge_base": "hr", "answerable": false}
+{"id": "vacation-from-it", "question": "How many vacation days do employees receive?", "knowledge_base": "it-support", "answerable": false}

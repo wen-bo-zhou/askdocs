@@ -1,0 +1,65 @@
+"""Evaluation harness: JSONL datasets, quality metrics, config comparison."""
+
+from askdocs.evaluation.dataset import (
+    CorpusDocument,
+    DatasetError,
+    EvalCase,
+    Expectation,
+    load_corpus,
+    load_dataset,
+    load_sample_corpus,
+    load_sample_dataset,
+    parse_corpus,
+    parse_dataset,
+)
+from askdocs.evaluation.metrics import (
+    CaseResult,
+    ConfigSummary,
+    RankedItem,
+    citation_hit,
+    first_relevant_rank,
+    recall_at_k,
+    reciprocal_rank_at_k,
+    refusal_correct,
+    summarize,
+)
+from askdocs.evaluation.report import report_to_dict, report_to_json, report_to_markdown
+from askdocs.evaluation.runner import (
+    ALL_CONFIGS,
+    CONFIG_HYBRID,
+    CONFIG_HYBRID_RERANK,
+    CONFIG_PURE_VECTOR,
+    EvaluationReport,
+    run_evaluation,
+)
+
+__all__ = [
+    "ALL_CONFIGS",
+    "CONFIG_HYBRID",
+    "CONFIG_HYBRID_RERANK",
+    "CONFIG_PURE_VECTOR",
+    "CaseResult",
+    "ConfigSummary",
+    "CorpusDocument",
+    "DatasetError",
+    "EvalCase",
+    "EvaluationReport",
+    "Expectation",
+    "RankedItem",
+    "citation_hit",
+    "first_relevant_rank",
+    "load_corpus",
+    "load_dataset",
+    "load_sample_corpus",
+    "load_sample_dataset",
+    "parse_corpus",
+    "parse_dataset",
+    "recall_at_k",
+    "reciprocal_rank_at_k",
+    "refusal_correct",
+    "report_to_dict",
+    "report_to_json",
+    "report_to_markdown",
+    "run_evaluation",
+    "summarize",
+]

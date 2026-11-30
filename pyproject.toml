@@ -1,0 +1,73 @@
+[project]
+name = "askdocs"
+version = "0.1.0"
+description = "Enterprise knowledge-base Q&A with permission-safe hybrid retrieval and cited streaming answers."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "pyjwt>=2.9",
+    "email-validator>=2.0",
+    "python-multipart>=0.0.34",
+    "pypdf>=7.1.1",
+    "python-docx>=1.2.0",
+]
+
+[project.optional-dependencies]
+# PostgreSQL driver for production deployments (docker-compose installs with
+# --extra postgres; local dev stays on SQLite and needs nothing here).
+postgres = [
+    "psycopg[binary]>=3.2",
+]
+
+[dependency-groups]
+dev = [
+    "fpdf2>=2.9.0",
+    "httpx>=0.27",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/askdocs"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["askdocs"]
+
+[tool.ruff.lint.per-file-ignores]
+# Alembic-generated revisions keep their generated formatting.
+"migrations/versions/*.py" = ["E501", "I001", "W291"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
